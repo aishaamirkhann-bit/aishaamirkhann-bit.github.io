@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Aisha Amir — AI Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:ital,wght@0,300;0,400;1,300&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --bg: #050A0F;
+    --surface: #0C1520;
+    --surface2: #111E2E;
+    --teal: #00E5C3;
+    --teal-dim: #00997F;
+    --teal-glow: rgba(0,229,195,0.12);
+    --teal-glow2: rgba(0,229,195,0.06);
+    --text: #E8F4F2;
+    --muted: #6B8A8A;
+    --border: rgba(0,229,195,0.15);
+    --border2: rgba(0,229,195,0.08);
+    --font-head: 'Syne', sans-serif;
+    --font-mono: 'DM Mono', monospace;
+    --font-serif: 'Instrument Serif', serif;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-head);
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* Custom cursor */
+  .cursor {
+    width: 8px; height: 8px;
+    background: var(--teal);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9999;
+    transition: transform 0.1s;
+    mix-blend-mode: difference;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1px solid rgba(0,229,195,0.5);
+    border-radius: 50%;
+    position: fixed;
+    top: 0; left: 0;
+    pointer-events: none;
+    z-index: 9998;
+    transition: all 0.15s ease;
+  }
+
+  /* Grid bg */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,229,195,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,229,195,0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* Nav */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    padding: 1.25rem 4rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-bottom: 1px solid var(--border2);
+    backdrop-filter: blur(20px);
+    background: rgba(5,10,15,0.7);
+  }
+  .nav-logo {
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    color: var(--teal);
+    letter-spacing: 0.1em;
+  }
+  .nav-links { display: flex; gap: 2.5rem; }
+  .nav-links a {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: color 0.2s;
+    cursor: none;
+  }
+  .nav-links a:hover { color: var(--teal); }
+
+  /* Hero */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 8rem 4rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.2s forwards;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block;
+    width: 40px; height: 1px;
+    background: var(--teal);
+  }
+
+  .hero-name {
+    font-size: clamp(4rem, 10vw, 9rem);
+    font-weight: 800;
+    line-height: 0.92;
+    letter-spacing: -0.03em;
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.4s forwards;
+  }
+  .hero-name span {
+    color: transparent;
+    -webkit-text-stroke: 1px rgba(0,229,195,0.4);
+    display: block;
+  }
+  .hero-name em {
+    font-style: normal;
+    color: var(--teal);
+  }
+
+  .hero-title {
+    font-family: var(--font-serif);
+    font-size: clamp(1.1rem, 2.5vw, 1.6rem);
+    color: var(--muted);
+    font-style: italic;
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.6s forwards;
+  }
+
+  .hero-desc {
+    max-width: 520px;
+    font-family: var(--font-mono);
+    font-size: 0.85rem;
+    line-height: 1.8;
+    color: var(--muted);
+    margin-bottom: 3rem;
+    opacity: 0;
+    animation: fadeUp 0.8s 0.8s forwards;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+    opacity: 0;
+    animation: fadeUp 0.8s 1s forwards;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: var(--teal);
+    color: var(--bg);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    border: none;
+    cursor: none;
+    transition: all 0.2s;
+    clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 10px 100%, 0 calc(100% - 10px));
+  }
+  .btn-primary:hover { background: #00FDD8; transform: translate(-2px,-2px); }
+
+  .btn-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--teal);
+    font-family: var(--font-mono);
+    font-size: 0.8rem;
+    letter-spacing: 0.08em;
+    text-decoration: none;
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    cursor: none;
+    transition: all 0.2s;
+  }
+  .btn-ghost:hover { border-color: var(--teal); background: var(--teal-glow); }
+
+  /* Floating stats */
+  .hero-stats {
+    position: absolute;
+    right: 4rem;
+    bottom: 6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    opacity: 0;
+    animation: fadeIn 1s 1.2s forwards;
+  }
+  .stat-item { text-align: right; }
+  .stat-num {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: var(--teal);
+    line-height: 1;
+    display: block;
+  }
+  .stat-label {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  /* Glow orb */
+  .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+  }
+  .orb-1 {
+    width: 600px; height: 600px;
+    background: rgba(0,229,195,0.07);
+    top: -100px; right: -100px;
+    animation: pulse 8s ease-in-out infinite;
+  }
+  .orb-2 {
+    width: 300px; height: 300px;
+    background: rgba(0,153,127,0.05);
+    bottom: 0; left: 200px;
+  }
+
+  /* Sections */
+  section {
+    padding: 7rem 4rem;
+    position: relative;
+    z-index: 1;
+  }
+
+  .section-label {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--teal);
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+  .section-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+    max-width: 80px;
+  }
+
+  .section-title {
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.02em;
+    margin-bottom: 4rem;
+  }
+
+  /* Projects */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5px;
+    background: var(--border2);
+    border: 1px solid var(--border2);
+  }
+
+  .project-card {
+    background: var(--bg);
+    padding: 3rem;
+    position: relative;
+    overflow: hidden;
+    transition: background 0.3s;
+    cursor: none;
+  }
+  .project-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--teal-glow2);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover::before { opacity: 1; }
+  .project-card:hover { background: var(--surface); }
+
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--teal-dim);
+    letter-spacing: 0.15em;
+    margin-bottom: 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .project-num::before {
+    content: '';
+    width: 20px; height: 1px;
+    background: var(--teal-dim);
+  }
+
+  .project-title {
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    line-height: 1.1;
+  }
+
+  .project-subtitle {
+    font-family: var(--font-serif);
+    font-size: 1rem;
+    color: var(--teal);
+    font-style: italic;
+    margin-bottom: 1.5rem;
+  }
+
+  .project-desc {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.9;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+  }
+  .stack-tag {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    padding: 0.3rem 0.7rem;
+    border: 1px solid var(--border);
+    color: var(--teal-dim);
+    letter-spacing: 0.05em;
+  }
+
+  .project-links { display: flex; gap: 1rem; }
+  .project-link {
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--teal);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+    cursor: none;
+    transition: gap 0.2s;
+  }
+  .project-link:hover { gap: 0.7rem; }
+
+  .project-accent {
+    position: absolute;
+    top: 0; right: 0;
+    width: 120px; height: 120px;
+    border-left: 1px solid var(--border2);
+    border-bottom: 1px solid var(--border2);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+  .project-card:hover .project-accent { opacity: 1; }
+
+  /* Skills */
+  #skills { background: var(--surface); }
+
+  .skills-layout {
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 5rem;
+    align-items: start;
+  }
+
+  .skills-intro {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    font-style: italic;
+    color: var(--muted);
+    line-height: 1.7;
+    position: sticky;
+    top: 6rem;
+  }
+  .skills-intro strong {
+    color: var(--teal);
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    font-weight: 400;
+  }
+
+  .skill-group { margin-bottom: 3rem; }
+  .skill-group-title {
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--teal);
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border2);
+  }
+  .skill-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+  .skill-tag {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    padding: 0.4rem 0.9rem;
+    background: var(--bg);
+    border: 1px solid var(--border2);
+    color: var(--text);
+    transition: all 0.2s;
+    cursor: default;
+  }
+  .skill-tag:hover {
+    border-color: var(--teal);
+    color: var(--teal);
+    background: var(--teal-glow);
+  }
+  .skill-tag.highlight {
+    border-color: var(--teal);
+    color: var(--teal);
+  }
+
+  /* Experience */
+  .exp-item {
+    display: grid;
+    grid-template-columns: 200px 1fr;
+    gap: 3rem;
+    padding: 3rem 0;
+    border-bottom: 1px solid var(--border2);
+  }
+  .exp-item:first-child { border-top: 1px solid var(--border2); }
+
+  .exp-date {
+    font-family: var(--font-mono);
+    font-size: 0.72rem;
+    color: var(--muted);
+    letter-spacing: 0.05em;
+    line-height: 1.8;
+    padding-top: 0.2rem;
+  }
+  .exp-date span {
+    display: block;
+    color: var(--teal);
+    margin-bottom: 0.25rem;
+    font-size: 0.7rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .exp-content {}
+  .exp-role {
+    font-size: 1.4rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+  .exp-company {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    color: var(--teal);
+    margin-bottom: 1.25rem;
+  }
+  .exp-desc {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    line-height: 1.9;
+    color: var(--muted);
+  }
+  .exp-desc li { margin-bottom: 0.5rem; list-style: none; padding-left: 1rem; position: relative; }
+  .exp-desc li::before { content: '›'; position: absolute; left: 0; color: var(--teal); }
+
+  /* About */
+  #about { background: var(--surface); }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6rem;
+    align-items: center;
+  }
+  .about-text {
+    font-family: var(--font-serif);
+    font-size: 1.3rem;
+    line-height: 1.8;
+    color: var(--muted);
+    font-style: italic;
+  }
+  .about-text strong {
+    color: var(--text);
+    font-style: normal;
+    font-family: var(--font-head);
+    font-weight: 600;
+  }
+  .about-text em {
+    color: var(--teal);
+    font-style: normal;
+    font-family: var(--font-mono);
+    font-size: 1rem;
+  }
+  .about-meta { display: flex; flex-direction: column; gap: 1.5rem; }
+  .meta-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border2);
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+  }
+  .meta-row .label { color: var(--muted); }
+  .meta-row .value { color: var(--text); text-align: right; }
+  .meta-row .value a { color: var(--teal); text-decoration: none; }
+
+  /* Contact */
+  #contact {
+    text-align: center;
+    padding: 8rem 4rem;
+    position: relative;
+  }
+  .contact-big {
+    font-size: clamp(3rem, 8vw, 7rem);
+    font-weight: 800;
+    line-height: 0.9;
+    letter-spacing: -0.03em;
+    margin-bottom: 3rem;
+  }
+  .contact-big span { color: var(--teal); display: block; }
+  .contact-email {
+    font-family: var(--font-mono);
+    font-size: 1rem;
+    color: var(--muted);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 0.25rem;
+    transition: color 0.2s, border-color 0.2s;
+    cursor: none;
+  }
+  .contact-email:hover { color: var(--teal); border-color: var(--teal); }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 3rem;
+    margin-top: 3rem;
+  }
+  .contact-link {
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: none;
+    transition: color 0.2s;
+  }
+  .contact-link:hover { color: var(--teal); }
+
+  /* Footer */
+  footer {
+    padding: 2rem 4rem;
+    border-top: 1px solid var(--border2);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 0.65rem;
+    color: var(--muted);
+    letter-spacing: 0.08em;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Animations */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.1); opacity: 1; }
+  }
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+  }
+
+  .blink {
+    animation: blink 1s ease-in-out infinite;
+    color: var(--teal);
+  }
+
+  /* Scroll reveal */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Status dot */
+  .status {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    color: var(--teal);
+    background: var(--teal-glow);
+    border: 1px solid var(--border);
+    padding: 0.35rem 0.75rem;
+    margin-bottom: 2.5rem;
+  }
+  .status-dot {
+    width: 6px; height: 6px;
+    background: var(--teal);
+    border-radius: 50%;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    .nav-links { gap: 1.5rem; }
+    .hero { padding: 7rem 1.5rem 3rem; }
+    .hero-stats { display: none; }
+    section { padding: 5rem 1.5rem; }
+    .projects-grid { grid-template-columns: 1fr; }
+    .skills-layout { grid-template-columns: 1fr; gap: 2rem; }
+    .skills-intro { position: static; }
+    .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+    .about-grid { grid-template-columns: 1fr; gap: 3rem; }
+    footer { flex-direction: column; gap: 0.5rem; text-align: center; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">AA<span class="blink">_</span></div>
+  <div class="nav-links">
+    <a href="#projects">Projects</a>
+    <a href="#skills">Skills</a>
+    <a href="#experience">Experience</a>
+    <a href="#about">About</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+
+  <div class="status">
+    <div class="status-dot"></div>
+    Available for work — Remote &amp; Lahore
+  </div>
+
+  <div class="hero-eyebrow">AI Engineer &amp; LLM Systems Builder</div>
+
+  <h1 class="hero-name">
+    Aisha<br>
+    <span>Amir</span>
+    <em>.</em>
+  </h1>
+
+  <p class="hero-title">Building intelligent systems that think, reason &amp; act.</p>
+
+  <p class="hero-desc">
+    Final-year CS student at University of Punjab. I design and ship<br>
+    production-grade AI platforms — RAG pipelines, multi-agent systems,<br>
+    LLM backends — from architecture to cloud deployment.
+  </p>
+
+  <div class="hero-cta">
+    <a href="#projects" class="btn-primary">View my work →</a>
+    <a href="mailto:aishaamirkhann@gmail.com" class="btn-ghost">Get in touch</a>
+  </div>
+
+  <div class="hero-stats">
+    <div class="stat-item">
+      <span class="stat-num">2</span>
+      <span class="stat-label">Production systems</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">3.07</span>
+      <span class="stat-label">GPA / 4.0</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">∞</span>
+      <span class="stat-label">Ambition</span>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Featured work</div>
+  <h2 class="section-title reveal">Flagship<br>Projects.</h2>
+
+  <div class="projects-grid reveal">
+
+    <!-- AgentFlow -->
+    <div class="project-card">
+      <div class="project-accent"></div>
+      <div class="project-num">01</div>
+      <h3 class="project-title">AgentFlow</h3>
+      <p class="project-subtitle">Autonomous AI Workflow Automation Platform</p>
+      <p class="project-desc">
+        Engineered a multi-agent orchestration system where a single
+        natural-language prompt triggers web search, data processing, and
+        result synthesis across coordinated AI agents — with zero human
+        intervention. Real-time execution streaming via WebSocket gives users
+        a live view of every agent decision. Sub-second semantic document
+        retrieval via custom RAG pipeline with ChromaDB + SentenceTransformers.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">LangGraph</span>
+        <span class="stack-tag">Gemini API</span>
+        <span class="stack-tag">FastAPI</span>
+        <span class="stack-tag">ChromaDB</span>
+        <span class="stack-tag">Next.js 14</span>
+        <span class="stack-tag">WebSocket</span>
+        <span class="stack-tag">Docker</span>
+        <span class="stack-tag">Railway</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/aishaamirkhann-bit/Agentflow-" target="_blank" class="project-link">GitHub →</a>
+      </div>
+    </div>
+
+    <!-- NeuralChat -->
+    <div class="project-card">
+      <div class="project-accent"></div>
+      <div class="project-num">02</div>
+      <h3 class="project-title">NeuralChat</h3>
+      <p class="project-subtitle">Production AI Chat Platform</p>
+      <p class="project-desc">
+        Built ChatGPT-style real-time streaming from scratch using
+        Server-Sent Events with Gemini 2.0 Flash. Multi-turn conversations
+        with persistent history in PostgreSQL. Full end-to-end RAG pipeline —
+        users upload files, system chunks, embeds, and retrieves via semantic
+        similarity in under 1 second. Hardened with JWT auth, bcrypt, and
+        rate limiting.
+      </p>
+      <div class="project-stack">
+        <span class="stack-tag">FastAPI</span>
+        <span class="stack-tag">Gemini 2.0</span>
+        <span class="stack-tag">RAG Pipeline</span>
+        <span class="stack-tag">PostgreSQL</span>
+        <span class="stack-tag">ChromaDB</span>
+        <span class="stack-tag">SSE Streaming</span>
+        <span class="stack-tag">JWT Auth</span>
+        <span class="stack-tag">Railway</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/aishaamirkhann-bit/ai-chat-platform" target="_blank" class="project-link">GitHub →</a>
+        <a href="https://ai-chat-platform-production-1f81.up.railway.app" target="_blank" class="project-link">Live Demo →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Capabilities</div>
+  <h2 class="section-title reveal">Technical<br>Stack.</h2>
+
+  <div class="skills-layout reveal">
+    <div class="skills-intro">
+      I work across the <strong>full AI backend stack</strong> — from
+      <em>prompt engineering</em> and LLM integration to vector databases,
+      async APIs, and cloud deployment. Every system I build is
+      <strong>production-ready</strong> from day one.
+    </div>
+
+    <div>
+      <div class="skill-group">
+        <div class="skill-group-title">AI &amp; LLM Systems</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">LangChain</span>
+          <span class="skill-tag highlight">LangGraph</span>
+          <span class="skill-tag highlight">RAG Pipelines</span>
+          <span class="skill-tag highlight">Gemini API</span>
+          <span class="skill-tag">OpenAI</span>
+          <span class="skill-tag">Prompt Engineering</span>
+          <span class="skill-tag">SentenceTransformers</span>
+          <span class="skill-tag">Embedding Models</span>
+          <span class="skill-tag">Fine-tuning</span>
+          <span class="skill-tag">Pinecone</span>
+          <span class="skill-tag">Agentic AI</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Backend &amp; APIs</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">FastAPI</span>
+          <span class="skill-tag highlight">Async Python</span>
+          <span class="skill-tag">Flask</span>
+          <span class="skill-tag">REST API Design</span>
+          <span class="skill-tag">SSE Streaming</span>
+          <span class="skill-tag">WebSockets</span>
+          <span class="skill-tag">JWT Auth</span>
+          <span class="skill-tag">Rate Limiting</span>
+          <span class="skill-tag">SQLAlchemy ORM</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Databases</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">ChromaDB</span>
+          <span class="skill-tag highlight">PostgreSQL</span>
+          <span class="skill-tag">SQLite</span>
+          <span class="skill-tag">MySQL</span>
+          <span class="skill-tag">Vector Databases</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">DevOps &amp; Cloud</div>
+        <div class="skill-tags">
+          <span class="skill-tag highlight">Docker</span>
+          <span class="skill-tag highlight">Railway</span>
+          <span class="skill-tag">Vercel</span>
+          <span class="skill-tag">Azure</span>
+          <span class="skill-tag">GCP</span>
+          <span class="skill-tag">Git / GitHub</span>
+          <span class="skill-tag">Linux</span>
+        </div>
+      </div>
+
+      <div class="skill-group">
+        <div class="skill-group-title">Frontend &amp; ML</div>
+        <div class="skill-tags">
+          <span class="skill-tag">Next.js 14</span>
+          <span class="skill-tag">React</span>
+          <span class="skill-tag">TypeScript</span>
+          <span class="skill-tag">TailwindCSS</span>
+          <span class="skill-tag">PyTorch</span>
+          <span class="skill-tag">TensorFlow</span>
+          <span class="skill-tag">scikit-learn</span>
+          <span class="skill-tag">NumPy / Pandas</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Background</div>
+  <h2 class="section-title reveal">Experience<br>&amp; Education.</h2>
+
+  <div class="reveal">
+    <div class="exp-item">
+      <div class="exp-date">
+        <span>Experience</span>
+        Jan 2025 – Mar 2026<br>Lahore, Pakistan<br>Remote
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">Web Development Intern</div>
+        <div class="exp-company">Devnestic Solutions</div>
+        <ul class="exp-desc">
+          <li>Built and maintained frontend &amp; backend features on live product using modern web stack with MySQL integration</li>
+          <li>Delivered responsive UI components that improved site performance and code maintainability</li>
+          <li>Implemented SEO improvements across the team's shared codebase</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">
+        <span>Self-directed</span>
+        2025 – Present<br>Remote
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">AI Systems Builder</div>
+        <div class="exp-company">Independent — AgentFlow &amp; NeuralChat</div>
+        <ul class="exp-desc">
+          <li>Designed and shipped 2 production AI platforms independently — from architecture to deployment</li>
+          <li>Integrated Gemini 2.0 Flash with non-blocking async FastAPI endpoints for minimal latency</li>
+          <li>Applied ML fundamentals (NLP, classification) in real deployed systems — publicly documented on GitHub</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-date">
+        <span>Education</span>
+        2022 – June 2026<br>Lahore, Pakistan
+      </div>
+      <div class="exp-content">
+        <div class="exp-role">BS Computer Science</div>
+        <div class="exp-company">University of Punjab — GPA 3.07 / 4.0</div>
+        <ul class="exp-desc">
+          <li>Artificial Intelligence, Machine Learning, OOP, DBMS, Software Engineering</li>
+          <li>Computer Networks, Operating Systems</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">The person</div>
+  <h2 class="section-title reveal">About<br>Me.</h2>
+
+  <div class="about-grid reveal">
+    <div class="about-text">
+      I'm <strong>Aisha Amir</strong>, a final-year CS student from Lahore
+      who builds AI systems that actually work in production — not just
+      notebooks. I'm obsessed with <em>LLM orchestration</em>,
+      <em>RAG pipelines</em>, and making AI genuinely useful for real people.<br><br>
+      I move fast, own the full stack, and ship before the deadline.
+      Looking for a team where I can <strong>contribute from day one</strong>
+      and grow into a world-class AI engineer.
+    </div>
+
+    <div class="about-meta">
+      <div class="meta-row">
+        <span class="label">Location</span>
+        <span class="value">Lahore, Pakistan</span>
+      </div>
+      <div class="meta-row">
+        <span class="label">Availability</span>
+        <span class="value">Open to remote &amp; relocation</span>
+      </div>
+      <div class="meta-row">
+        <span class="label">Primary language</span>
+        <span class="value">Python (Advanced)</span>
+      </div>
+      <div class="meta-row">
+        <span class="label">GitHub</span>
+        <span class="value"><a href="https://github.com/aishaamirkhann-bit" target="_blank">github.com/aishaamirkhann-bit</a></span>
+      </div>
+      <div class="meta-row">
+        <span class="label">Email</span>
+        <span class="value"><a href="mailto:aishaamirkhann@gmail.com">aishaamirkhann@gmail.com</a></span>
+      </div>
+      <div class="meta-row">
+        <span class="label">Phone</span>
+        <span class="value">+92 317 0281491</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="orb orb-1" style="left:-100px;right:auto;top:auto;bottom:-100px;"></div>
+  <h2 class="contact-big reveal">
+    Let's<br><span>Build.</span>
+  </h2>
+  <a href="mailto:aishaamirkhann@gmail.com" class="contact-email">aishaamirkhann@gmail.com</a>
+  <div class="contact-links">
+    <a href="https://github.com/aishaamirkhann-bit" target="_blank" class="contact-link">GitHub</a>
+    <a href="tel:+923170281491" class="contact-link">+92 317 028 1491</a>
+    <a href="https://linkedin.com" target="_blank" class="contact-link">LinkedIn</a>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Aisha Amir</span>
+  <span>AI Engineer — Lahore, Pakistan</span>
+  <span>Built with code &amp; obsession</span>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 4}px, ${my - 4}px)`;
+  });
+  function animRing() {
+    rx += (mx - rx - 16) * 0.12;
+    ry += (my - ry - 16) * 0.12;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(animRing);
+  }
+  animRing();
+
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
